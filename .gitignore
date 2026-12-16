@@ -1,0 +1,12 @@
+# VS Code local configuration (contains machine-specific JDK/JavaFX paths)
+.vscode/settings.json
+.vscode/launch.json
+
+# Compiled Java classes and build output
+*.class
+bin/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
