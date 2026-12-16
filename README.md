@@ -19,6 +19,6 @@ Our team will develop a Bulk File Renamer Tool using the following classes:
 | `RenameRule.java` | Handles naming options such as prefixes, suffixes, and numbering. | Ross Wheatley |
 | `RenamerGUI.java` | Provides the graphical interface users interact with to select files and choose renaming options. | Shared |
 | `Main.java` | Serves as the starting point of the program and launches the application. | Shared |
-| `TestRenamer.java` | Tests the renaming functionality and checks that the program handles errors correctly. | Shared |
+| `TestRunner.java` | Tests the renaming functionality and checks that the program handles errors correctly. | Shared |
 
 All team members will collaborate on integrating the classes, developing the graphical interface, and testing the completed application.
