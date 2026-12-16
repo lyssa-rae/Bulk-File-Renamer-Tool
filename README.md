@@ -1,12 +1,16 @@
 # Bulk File Renamer Tool
 
 ## Project Description
-Our Bulk File Renamer Tool is a program designed to help users rename multiple files at once, making file organization faster and easier.
+The Bulk File Renamer Tool is a Java application that allows users to rename multiple files at once. It is designed to make file organization faster and easier by providing options for prefixes, suffixes, and sequential numbering.
+
+The application includes a graphical user interface (GUI) that allows users to select files, customize naming options, preview new filenames, and rename files in one operation.
+
+Accessibility was also considered during development. The interface includes a high-contrast mode and adjustable text sizes to improve readability and usability.
 
 ## Contributors
-- Alyssa Fifer (@lyssa-rae)
-- Andrew Guy (@ggggumdrop)
-- Ross Wheatley (@raw-wheat-code)
+- Alyssa Fifer ([@lyssa-rae](https://github.com/lyssa-rae))
+- Andrew Guy ([@ggggumdrop](https://github.com/ggggumdrop))
+- Ross Wheatley ([@raw-wheat-code](https://github.com/raw-wheat-code))
 
 ## Class Distribution
 
@@ -14,14 +18,28 @@ Our team will develop a Bulk File Renamer Tool using the following classes:
 
 | Class | Purpose | Assigned Contributor |
 |---|---|---|
-| `BulkRenamer.java` | Handles the actual file-renaming process. | Alyssa Fifer |
-| `FileManager.java` | Handles folder selection and retrieving files. | Andrew Guy |
-| `RenameRule.java` | Handles naming options such as prefixes, suffixes, and numbering. | Ross Wheatley |
-| `RenamerGUI.java` | Provides the graphical interface users interact with to select files and choose renaming options. | Shared |
-| `Main.java` | Serves as the starting point of the program and launches the application. | Shared |
-| `TestRunner.java` | Tests the renaming functionality and checks that the program handles errors correctly. | Shared |
+| `BulkRenamer.java` | Handles the file-renaming process, including applying new filenames to selected files. | Alyssa Fifer |
+| `FileManager.java` | Handles selecting folders, retrieving files, and managing the file list. | Andrew Guy |
+| `RenameRule.java` | Handles naming options, including prefixes, suffixes, and numbering. | Ross Wheatley |
+| `RenamerGUI.java` | Controls the graphical interface and connects user actions to the application's functionality. | Shared |
+| `RenamerGUI.fxml` | Defines the layout and components of the graphical user interface. | Shared |
+| `renamer-style.css` | Controls the application's visual appearance, including colors, buttons, high-contrast mode, and text-size options. | Alyssa Fifer |
+| `Main.java` | Serves as the entry point and launches the application. | Shared |
+| `TestRenamer.java` | Contains tests for the file-renaming functionality and error handling. | Shared |
 
-All team members will collaborate on integrating the classes, developing the graphical interface, and testing the completed application.
+Team members collaborated on integrating the classes, developing the interface, and testing the completed application.
+
+## Interface Functionality
+
+The application provides the following features:
+
+- **Select Files:** Browse and select files to rename.
+- **Selected Files:** View the files selected for renaming.
+- **Rename Options:** Customize filenames using prefixes, suffixes, and sequential numbering.
+- **Preview New Filenames:** Preview the proposed filenames before applying changes.
+- **Rename Files:** Apply the selected naming options to the files.
+- **High Contrast Mode:** Switch to a high-contrast color scheme to improve visibility.
+- **Adjustable Text Size:** Choose between Default, Large, and Extra Large text sizes.
 
 ## Requirements
 
@@ -87,3 +105,17 @@ java --module-path "<PATH_TO_JAVAFX_LIB>" --add-modules javafx.controls,javafx.f
 ```
 
 > **Note:** On Git Bash on Windows, use `;` instead of `:` in `-cp "out;."`. If you use **Liberica JDK 25 Full**, you can omit `--module-path` and `--add-modules`.
+
+## **Credits and Resources**
+
+### **JavaFX Development**
+
+- [Gluon JavaFX SDK](https://gluonhq.com/products/javafx/) — JavaFX SDK used for application development.
+- [OpenJFX Documentation](https://openjfx.io/) — JavaFX documentation and development resources.
+- [Gluon Scene Builder](https://gluonhq.com/products/scene-builder/) — Visual tool used to design the JavaFX interface.
+
+### **Accessibility Resources**
+
+- [Dev.java – Accessibility in JavaFX](https://dev.java/learn/javafx/a11y/) — JavaFX accessibility guidance covering assistive technologies, accessible controls, and inclusive interface design.
+- [Dev.java – Build an Accessible JavaFX Application](https://dev.java/learn/javafx/a11y/example/) — Practical examples of high-contrast styling, keyboard navigation, accessible labels, and JavaFX interface design.
+- [W3C Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/tips/designing/) — Accessibility design guidance, including color contrast, readable text, identifiable interface controls, and visual organization.
