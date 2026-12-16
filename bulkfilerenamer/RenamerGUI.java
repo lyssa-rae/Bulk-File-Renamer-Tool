@@ -160,32 +160,24 @@ public class RenamerGUI {
             } // end catch
         } // end if
 
-        RenameRule rule = new RenameRule(
-        prefixField.getText(),suffixField.getText(),numberingCheckBox.isSelected(),startNum);
-
         String baseNameInput = baseNameField.getText().trim();
+        boolean hasCustomBaseName = !baseNameInput.isEmpty();
+
+        // If no base name is entered, keep each file's original name and apply the other rules.
+        RenameRule rule = hasCustomBaseName
+                ? new RenameRule(prefixField.getText() + baseNameInput, suffixField.getText(),
+                        numberingCheckBox.isSelected(), startNum, true)
+                : new RenameRule(prefixField.getText(), suffixField.getText(),
+                        numberingCheckBox.isSelected(), startNum, false);
+
         ArrayList<File> files = fileManager.getSelectedFiles();
+        ArrayList<String> generatedNames = rule.generateNewNames(files);
         proposedNames.clear();
         StringBuilder previewBuilder = new StringBuilder();
 
         for (int i = 0; i < files.size(); i++) {
-            File file = files.get(i);
-            String originalName = file.getName();
-
-            // separtes file name from file extension
-            String nameWithoutExt = originalName;
-            String extension = "";
-            int dotIndex = originalName.lastIndexOf('.');
-            if (dotIndex > 0) {
-                nameWithoutExt = originalName.substring(0, dotIndex);
-                extension = originalName.substring(dotIndex);
-            } // end if
-
-            // constructs new file name from user given rules
-            String coreName = baseNameInput.isEmpty() ? nameWithoutExt : baseNameInput;
-            String numberPart = rule.isUseNumbering() ? "_" + (rule.getStartNumber() + i) : "";
-
-            String newFileName = rule.getPrefix() + coreName + rule.getSuffix() + numberPart + extension;
+            String originalName = files.get(i).getName();
+            String newFileName = generatedNames.get(i);
             proposedNames.add(newFileName);
 
             tableRows.get(i).setNewName(newFileName);
