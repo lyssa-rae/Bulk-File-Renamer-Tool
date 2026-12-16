@@ -1,35 +1,76 @@
 /*
  *  Project: Bulk File Renamer Tool
  *  Author: Andrew Guy
- *  Date: Dec 2, 2026
+ *  Date: Dec 16, 2026
  *  Description: Handles selecting folders, retrieving files, and managing the file list.
  */
 
 package bulkfilerenamer;
 
 import java.io.File;
-import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FileManager {
     
     // attributes
-    String folderPath;
-    File folder;
-    File[] files;
-    
- // constructor method
-    public FileManager() {
-        folderPath = "";
-        folder = new File(folderPath);
-        files = folder.listFiles();
-    } // end constructor
+    private String folderPath;
+    private File folder;
+    private final ArrayList<File> selectedFiles;
+
     
     // constructor method
-    public FileManager(String folderPath, File folder, File[] files) {
-        this.folderPath = folderPath;
-        this.folder = folder;
-        this.files = files;
+    public FileManager() {
+        this.folderPath = "";
+        this.folder = null;
+        this.selectedFiles = new ArrayList<>();
     } // end constructor
+    
+    // loads a list of individually chosen files
+    public void setSelectedFiles(List<File> files) {
+        selectedFiles.clear();
+        if (files != null && !files.isEmpty()) {
+            for (File file : files) {
+                if (file != null && file.isFile()) {
+                    selectedFiles.add(file);
+                } // end if
+            } // end for
+            if (!selectedFiles.isEmpty()) {
+                this.folder = selectedFiles.get(0).getParentFile();
+                this.folderPath = (this.folder != null) ? this.folder.getAbsolutePath() : "";
+            } // end if
+        } // end if
+    } // end method
+    
+    // loads all files directly inside a chosen directory
+    /*public void loadFilesFromFolder(File directory) {
+        selectedFiles.clear();
+        if (directory != null && directory.isDirectory()) {
+            this.folder = directory;
+            this.folderPath = directory.getAbsolutePath();
+            File[] folderFiles = directory.listFiles();
+            if (folderFiles != null) {
+                for (File file : folderFiles) {
+                    if (file.isFile()) {
+                        selectedFiles.add(file);
+                    } // end if
+                } // end for
+            } // end if
+        } // end if
+    } // end method
+    */
+    
+    // checks if there are files selected
+    public boolean hasFiles() {
+        return !selectedFiles.isEmpty();
+    }
+    
+    // clears list of Files
+    public void clearFiles() {
+        selectedFiles.clear();
+        folder = null;
+        folderPath = "";
+    } // end method
     
     // sets the folder path
     public void setFolderPath(String folderPath) {
@@ -39,11 +80,6 @@ public class FileManager {
     // sets this folder
     public void setFolder(File folder) {
         this.folder = folder;
-    } // end set
-    
-    // sets files
-    public void setFiles (File[] files) {
-        this.files = files;
     } // end set
     
     // gets the folder path
@@ -56,9 +92,14 @@ public class FileManager {
         return folder;
     } // end get
     
+    // get file count
+    public int getFileCount() {
+        return selectedFiles.size();
+    } // end get
+     
     // gets the files
-    public File[] getFiles() {
-        return files;
+    public ArrayList<File> getSelectedFiles() {
+        return selectedFiles;
     } // end get
 
 } // end class
