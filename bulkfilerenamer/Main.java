@@ -1,15 +1,32 @@
-/*
- *  Project: Bulk File Renamer Tool
- *  Author: Alyssa, Andrew and Ross
- *  Date: Dec 3, 2026
- *  Description: 	Serves as the starting point of the program and launches the application.
- */
 
 package bulkfilerenamer;
 
-public class Main {
-    
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+
+public class Main extends Application {
+
+    @Override
+    public void start(Stage stage) throws Exception {
+
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("RenamerGUI.fxml")
+        );
+
+        Parent root = loader.load();
+
+        Scene scene = new Scene(root);
+
+        stage.setTitle("Bulk File Renamer");
+        stage.setScene(scene);
+        stage.show();
+    }
+
     public static void main(String[] args) {
-        // Launch the application
+        launch(args);
     }
 }
+
