@@ -1,6 +1,6 @@
 /*
  *  Project: Bulk File Renamer Tool
- *  Author: Andrew Guy, Alyssa Fifer
+ *  Author: Andrew Guy, Alyssa Fifer, Ross A. Wheatley
  *  Date: Dec 16, 2026
  *  Description: Handles the GUI functions of the program
  */

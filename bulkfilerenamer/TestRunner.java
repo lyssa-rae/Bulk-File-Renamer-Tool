@@ -1,6 +1,6 @@
 /*
  *  Project: Bulk File Renamer Tool
- *  Author: Ross Wheatley
+ *  Author: Ross A. Wheatley
  *  Date: Dec 16, 2026
  *  Description: Tests the renaming functionality.
  */
