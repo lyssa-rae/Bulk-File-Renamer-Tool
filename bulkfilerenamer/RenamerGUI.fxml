@@ -43,10 +43,10 @@
                </font>
             </Label>
             <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="656.0" spacing="15.0">
-               <children>
-                  <Button fx:id="browseButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="25.0" prefWidth="132.0" text="Browse Files" />
-                  <Label text="No files selected" />
-               </children>
+                <children>
+                    <Button fx:id="browseButton" onAction="#handleBrowseFiles" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="25.0" prefWidth="132.0" text="Browse Files" />
+                    <Label fx:id="selectionStatusLabel" text="No files selected" />
+                </children>
             </HBox>
             <Label text="2. Selected Files">
                <font>
@@ -58,8 +58,8 @@
             </Label>
             <TableView fx:id="fileTable" prefHeight="180.0">
               <columns>
-                <TableColumn prefWidth="75.0" text="Original Filename" />
-                <TableColumn prefWidth="75.0" text="New Filename" />
+                <TableColumn fx:id="originalNameColumn" prefWidth="75.0" text="Original Filename" />
+                <TableColumn fx:id="newNameColumn" prefWidth="75.0" text="New Filename" />
               </columns>
                <columnResizePolicy>
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -126,15 +126,16 @@
             </Label>
             <TextArea fx:id="previewTextArea" editable="false" prefHeight="100.0" prefWidth="656.0" promptText="New filenames will appear here..." />
             <HBox alignment="TOP_CENTER" prefHeight="26.0" prefWidth="656.0" spacing="20.0">
-               <children>
-                  <Button fx:id="previewButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Preview Names" />
-                  <Button fx:id="renameButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Rename Files" />
-               </children>
+                <children>
+                    <Button fx:id="previewButton" onAction="#handlePreviewNames" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Preview Names" />
+                    <Button fx:id="renameButton" onAction="#handleRenameFiles" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Rename Files" />
+                </children>
             </HBox>
-            <Label text="Rename results will appear here.">
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin></Label>
+            <Label fx:id="resultsLabel" text="Rename results will appear here.">
+                <VBox.margin>
+                    <Insets top="10.0" />
+                </VBox.margin>
+            </Label>
          </children>
       </VBox>
    </children>
