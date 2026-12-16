@@ -22,6 +22,8 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.control.ComboBox;
 
 
 public class RenamerGUI {
@@ -61,6 +63,12 @@ public class RenamerGUI {
     private Button renameButton;
     @FXML
     private Label resultsLabel;
+    @FXML
+    private AnchorPane rootPane;
+    @FXML
+    private CheckBox highContrastCheckBox;
+    @FXML
+    private ComboBox<String> textSizeComboBox;
 
     // GUI methods 
     // initializes UI controls
@@ -74,6 +82,37 @@ public class RenamerGUI {
         newNameColumn.setCellValueFactory(cellData -> cellData.getValue().newNameProperty());
         
         fileTable.setItems(tableRows);
+
+        // High Contrast Mode
+        highContrastCheckBox.selectedProperty().addListener(
+                (observable, oldValue, newValue) -> {
+                    if (newValue) {
+                        rootPane.getStyleClass().add("high-contrast");
+                    } else {
+                        rootPane.getStyleClass().remove("high-contrast");
+                    }
+                }
+        );
+
+        // Text Size Options
+        textSizeComboBox.setItems(FXCollections.observableArrayList(
+                "Default", "Large", "Extra Large"
+        ));
+
+        textSizeComboBox.setValue("Default");
+        rootPane.getStyleClass().add("default-text");
+
+        textSizeComboBox.setOnAction(event -> {
+            String size = textSizeComboBox.getValue()
+                    .toLowerCase()
+                    .replace(" ", "-");
+
+            rootPane.getStyleClass().removeAll(
+                    "default-text", "large-text", "extra-large-text"
+            );
+
+            rootPane.getStyleClass().add(size + "-text");
+        });
     } // end method
     
     // lets user browse and select files through Windows chooser dialog

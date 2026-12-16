@@ -33,7 +33,7 @@
 .text-field {
     -fx-background-color: #354247;
     -fx-text-fill: #E2EEEE;
-    -fx-prompt-text-fill: #A9BCBE;
+    -fx-prompt-text-fill: #D5E1E2;
     -fx-border-color: #46565A;
     -fx-border-radius: 5px;
     -fx-background-radius: 5px;
@@ -132,4 +132,330 @@
 
 .scroll-bar .thumb:hover {
     -fx-background-color: #278C89;
+}
+
+/* Context Menu */
+.context-menu {
+    -fx-background-color: #2B3438;
+    -fx-border-color: #46565A;
+    -fx-border-width: 1px;
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+}
+
+.menu-item .label {
+    -fx-text-fill: #E2EEEE;
+}
+
+.menu-item:focused {
+    -fx-background-color: #278C89;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: white;
+}
+
+/* Visible keyboard focus */
+.button:focused,
+.text-field:focused,
+.text-area:focused,
+.check-box:focused,
+.table-view:focused {
+    -fx-border-color: #42BDB3;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+}
+
+/* High Contrast Accessibility Theme */
+.high-contrast {
+    -fx-background-color: #000000;
+}
+
+.high-contrast .label,
+.high-contrast .check-box {
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .text-field,
+.high-contrast .text-area {
+    -fx-control-inner-background: #000000;
+    -fx-background-color: #000000;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #FFFFFF;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .button {
+    -fx-background-color: #FFFF00;
+    -fx-text-fill: #000000;
+}
+
+.high-contrast .table-view,
+.high-contrast .table-row-cell {
+    -fx-background-color: #000000;
+}
+
+.high-contrast .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* HIGH CONTRAST: Selected Files Table */
+
+.high-contrast .table-view {
+    -fx-background-color: #000000;
+    -fx-control-inner-background: #000000;
+    -fx-border-color: #FFFFFF;
+    -fx-table-cell-border-color: #FFFFFF;
+}
+
+.high-contrast .table-row-cell {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .table-row-cell:odd {
+    -fx-background-color: #111111;
+}
+
+.high-contrast .table-row-cell:selected {
+    -fx-background-color: #FFFF00;
+}
+
+.high-contrast .table-row-cell:selected .text {
+    -fx-fill: #000000;
+}
+
+.high-contrast .table-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .table-row-cell:selected .table-cell {
+    -fx-text-fill: #000000;
+}
+
+.high-contrast .column-header-background,
+.high-contrast .column-header {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .column-header .label {
+    -fx-text-fill: #FFFF00;
+}
+
+
+/* HIGH CONTRAST: Text Size Dropdown */
+
+.high-contrast .combo-box {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .combo-box .list-cell {
+    -fx-background-color: #000000;
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .combo-box .arrow {
+    -fx-background-color: #FFFF00;
+}
+
+.high-contrast .combo-box-popup .list-view {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .combo-box-popup .list-cell {
+    -fx-background-color: #000000;
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .combo-box-popup .list-cell:hover,
+.high-contrast .combo-box-popup .list-cell:selected {
+    -fx-background-color: #FFFF00;
+    -fx-text-fill: #000000;
+}
+
+
+/* HIGH CONTRAST: Accessibility Options */
+
+.high-contrast .check-box {
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .check-box .box {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .check-box:selected .box {
+    -fx-background-color: #FFFF00;
+    -fx-border-color: #FFFF00;
+}
+
+.high-contrast .check-box:selected .mark {
+    -fx-background-color: #000000;
+}
+
+/* HIGH CONTRAST: Preview Text Area */
+
+.high-contrast .text-area {
+    -fx-control-inner-background: #000000;
+    -fx-background-color: #000000;
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: #FFFFFF;
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 1.5px;
+}
+
+.high-contrast .text-area .content {
+    -fx-background-color: #000000;
+}
+
+.high-contrast .text-area .text {
+    -fx-fill: #FFFFFF;
+}
+
+.high-contrast .text-area:focused {
+    -fx-border-color: #FFFF00;
+    -fx-border-width: 2px;
+}
+
+/* HIGH CONTRAST: Text Area Context Menu */
+.high-contrast .context-menu {
+    -fx-background-color: #000000;
+    -fx-border-color: #FFFFFF;
+}
+
+.high-contrast .context-menu .menu-item {
+    -fx-background-color: #000000;
+}
+
+.high-contrast .context-menu .menu-item .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.high-contrast .context-menu .menu-item:focused {
+    -fx-background-color: #FFFF00;
+}
+
+.high-contrast .context-menu .menu-item:focused .label {
+    -fx-text-fill: #000000;
+}
+
+/* HIGH CONTRAST: Keyboard Focus */
+
+.high-contrast .button:focused,
+.high-contrast .combo-box:focused,
+.high-contrast .check-box:focused,
+.high-contrast .text-field:focused {
+    -fx-border-color: #FFFF00;
+    -fx-border-width: 2px;
+}
+
+/* DEFAULT TEXT SIZE */
+.default-text .label {
+    -fx-font-size: 14px;
+}
+
+/* LARGE TEXT SIZE */
+.large-text .label {
+    -fx-font-size: 18px;
+}
+
+.large-text .button {
+    -fx-font-size: 18px;
+}
+
+/* EXTRA LARGE TEXT SIZE */
+.extra-large-text .label {
+    -fx-font-size: 22px;
+}
+
+.extra-large-text .button {
+    -fx-font-size: 22px;
+}
+
+/* Preserve larger main title */
+.default-text .app-title {
+    -fx-font-size: 24px;
+}
+
+.large-text .app-title {
+    -fx-font-size: 28px;
+}
+
+.extra-large-text .app-title {
+    -fx-font-size: 32px;
+}
+
+/* Section Heading Sizes */
+.default-text .section-title {
+    -fx-font-size: 18px;
+}
+
+.large-text .section-title {
+    -fx-font-size: 22px;
+}
+
+.extra-large-text .section-title {
+    -fx-font-size: 26px;
+}
+
+/* Text fields and other controls */
+.large-text .text-field,
+.large-text .text-area,
+.large-text .check-box,
+.large-text .combo-box,
+.large-text .table-cell {
+    -fx-font-size: 18px;
+}
+
+.extra-large-text .text-field,
+.extra-large-text .text-area,
+.extra-large-text .check-box,
+.extra-large-text .combo-box,
+.extra-large-text .table-cell {
+    -fx-font-size: 22px;
+}
+
+/* Text Size Dropdown */
+.combo-box {
+    -fx-background-color: #354247;
+    -fx-border-color: #46565A;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #354247;
+    -fx-text-fill: #E2EEEE;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #42BDB3;
+}
+
+/* Dropdown menu */
+.combo-box-popup .list-view {
+    -fx-background-color: #2B3438;
+    -fx-border-color: #46565A;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #2B3438;
+    -fx-text-fill: #E2EEEE;
+    -fx-padding: 8px;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #278C89;
+    -fx-text-fill: #FFFFFF;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #278C89;
+    -fx-text-fill: #FFFFFF;
 }

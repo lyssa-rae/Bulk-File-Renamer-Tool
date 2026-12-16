@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -16,47 +17,71 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="866.0" prefWidth="696.0" stylesheets="@renamer-style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bulkfilerenamer.RenamerGUI">
+<AnchorPane fx:id="rootPane" minHeight="-Infinity" minWidth="-Infinity" prefHeight="1108.0" prefWidth="1023.0" stylesheets="@renamer-style.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="bulkfilerenamer.RenamerGUI">
    <children>
-      <VBox layoutX="21.0" layoutY="20.0" prefHeight="790.0" prefWidth="656.0" spacing="10.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="21.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="20.0">
+      <VBox layoutX="21.0" layoutY="20.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="790.0" prefWidth="656.0" spacing="10.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="21.0" AnchorPane.rightAnchor="19.0" AnchorPane.topAnchor="20.0">
          <children>
-            <VBox alignment="TOP_CENTER" prefHeight="56.0" prefWidth="560.0" spacing="3.0">
+            <VBox alignment="TOP_CENTER" prefHeight="83.0" prefWidth="767.0" spacing="3.0">
                <children>
-                  <Label text="Bulk File Renamer" textAlignment="CENTER">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Label prefHeight="15.0" prefWidth="313.0" text="Select files, customize filenames, and preview changes." textAlignment="CENTER">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Label>
+                  <GridPane maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="105.0" prefWidth="983.0">
+                      <columnConstraints>
+                          <ColumnConstraints hgrow="ALWAYS" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="620.6666870117188" />
+                          <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="1.7976931348623157E308" minWidth="10.0" prefWidth="307.9999796549479" />
+                      </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints maxHeight="56.00000508626302" minHeight="10.0" prefHeight="50.00000508626302" vgrow="SOMETIMES" />
+                      <RowConstraints maxHeight="31.999993642171226" minHeight="10.0" prefHeight="31.33332824707032" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                         <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="35.0" prefWidth="698.0" styleClass="app-title" text="Bulk File Renamer" textAlignment="CENTER">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Label alignment="CENTER" prefHeight="19.0" prefWidth="683.0" text="Select files, customize filenames, and preview changes." textAlignment="CENTER" GridPane.rowIndex="1">
+                        </Label>
+      
+                               <CheckBox fx:id="highContrastCheckBox" contentDisplay="CENTER" mnemonicParsing="false" nodeOrientation="RIGHT_TO_LEFT" prefHeight="51.0" prefWidth="253.0" text="High Contrast Mode" GridPane.columnIndex="1" />
+                        <HBox prefHeight="28.0" prefWidth="65.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <HBox prefHeight="28.0" prefWidth="157.0">
+                                 <children>
+                  
+                                           <Label alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="28.0" prefWidth="159.0" text="Text Size:">
+                                       <HBox.margin>
+                                          <Insets right="10.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                 </children></HBox>
+                               <ComboBox fx:id="textSizeComboBox" accessibleText="Choose application text size" prefHeight="30.0" prefWidth="151.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </GridPane>
                </children>
                <VBox.margin>
                   <Insets bottom="10.0" />
                </VBox.margin>
             </VBox>
-            <Label text="1. Select Files">
+             <Label styleClass="section-title" text="1. Select Files">
                <font>
-                  <Font size="16.0" />
-               </font>
-            </Label>
+                  <Font size="18.0" />
+               </font></Label>
             <HBox alignment="CENTER_LEFT" prefHeight="30.0" prefWidth="656.0" spacing="15.0">
                 <children>
-                    <Button fx:id="browseButton" onAction="#handleBrowseFiles" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" prefHeight="25.0" prefWidth="132.0" text="Browse Files" />
+                    <Button fx:id="browseButton" alignment="TOP_CENTER" contentDisplay="TOP" mnemonicParsing="false" onAction="#handleBrowseFiles" prefHeight="36.0" prefWidth="195.0" text="Browse Files" />
                     <Label fx:id="selectionStatusLabel" text="No files selected" />
                 </children>
             </HBox>
-            <Label text="2. Selected Files">
-               <font>
-                  <Font size="16.0" />
-               </font>
+             <Label styleClass="section-title" text="2. Selected Files">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="18.0" />
+               </font>
             </Label>
-            <TableView fx:id="fileTable" prefHeight="180.0">
+            <TableView fx:id="fileTable" prefHeight="204.0" prefWidth="767.0">
               <columns>
                 <TableColumn fx:id="originalNameColumn" prefWidth="75.0" text="Original Filename" />
                 <TableColumn fx:id="newNameColumn" prefWidth="75.0" text="New Filename" />
@@ -65,15 +90,15 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
             </TableView>
-            <Label text="3. Rename Options">
-               <font>
-                  <Font size="16.0" />
-               </font>
+             <Label styleClass="section-title" text="3. Rename Options">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="18.0" />
+               </font>
             </Label>
-            <GridPane hgap="20.0" vgap="10.0">
+            <GridPane hgap="20.0" prefHeight="189.0" prefWidth="767.0" vgap="10.0">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -86,7 +111,7 @@
               </rowConstraints>
                <children>
                   <Label text="Base Name" />
-                  <TextField fx:id="baseNameField" promptText="Enter base name..." GridPane.rowIndex="1">
+                  <TextField fx:id="baseNameField" prefHeight="13.0" prefWidth="344.0" promptText="Enter base name..." GridPane.rowIndex="1">
                      <GridPane.margin>
                         <Insets bottom="10.0" />
                      </GridPane.margin>
@@ -104,7 +129,7 @@
                         <Insets bottom="10.0" top="10.0" />
                      </GridPane.margin>
                   </CheckBox>
-                  <HBox alignment="CENTER_LEFT" prefHeight="27.0" prefWidth="656.0" spacing="15.0" GridPane.rowIndex="3">
+                  <HBox alignment="CENTER_LEFT" prefHeight="59.0" prefWidth="340.0" spacing="15.0" GridPane.rowIndex="3">
                      <children>
                         <Label alignment="TOP_RIGHT" text="Starting number">
                            <HBox.margin>
@@ -116,19 +141,19 @@
                   </HBox>
                </children>
             </GridPane>
-            <Label text="4. Preview New Filenames">
-               <font>
-                  <Font size="16.0" />
-               </font>
+             <Label styleClass="section-title" text="4. Preview New Filenames">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
+               <font>
+                  <Font size="18.0" />
+               </font>
             </Label>
-            <TextArea fx:id="previewTextArea" editable="false" prefHeight="100.0" prefWidth="656.0" promptText="New filenames will appear here..." />
+            <TextArea fx:id="previewTextArea" editable="false" prefHeight="188.0" prefWidth="707.0" promptText="New filenames will appear here..." />
             <HBox alignment="TOP_CENTER" prefHeight="26.0" prefWidth="656.0" spacing="20.0">
                 <children>
-                    <Button fx:id="previewButton" onAction="#handlePreviewNames" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Preview Names" />
-                    <Button fx:id="renameButton" onAction="#handleRenameFiles" mnemonicParsing="false" prefHeight="25.0" prefWidth="180.0" text="Rename Files" />
+                    <Button fx:id="previewButton" mnemonicParsing="false" onAction="#handlePreviewNames" prefHeight="36.0" prefWidth="216.0" text="Preview Names" />
+                    <Button fx:id="renameButton" mnemonicParsing="false" onAction="#handleRenameFiles" prefHeight="36.0" prefWidth="219.0" text="Rename Files" />
                 </children>
             </HBox>
             <Label fx:id="resultsLabel" text="Rename results will appear here.">
