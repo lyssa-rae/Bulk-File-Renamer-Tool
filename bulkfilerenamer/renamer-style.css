@@ -1,3 +1,9 @@
+/*
+ * Project: Bulk File Renamer Tool
+ * Author: Alyssa Fifer
+ * Date: December 12, 2026
+ * Description: Controls the application's visual appearance, including colors, buttons, high-contrast mode, and text-size options.
+ */
 
 /* Main application background */
 .root {
@@ -95,6 +101,10 @@
 
 .table-row-cell:selected {
     -fx-background-color: #278C89;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #FFFFFF;
 }
 
 .table-row-cell:selected .text {
@@ -245,6 +255,18 @@
     -fx-text-fill: #FFFF00;
 }
 
+/* High Contrast Scrollbars */
+.high-contrast .scroll-bar {
+    -fx-background-color: #000000;
+}
+
+.high-contrast .scroll-bar .thumb {
+    -fx-background-color: #FFFF00;
+}
+
+.high-contrast .scroll-bar .thumb:hover {
+    -fx-background-color: #FFFFFF;
+}
 
 /* HIGH CONTRAST: Text Size Dropdown */
 
