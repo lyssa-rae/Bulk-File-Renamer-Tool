@@ -20,6 +20,7 @@ Our team will develop a Bulk File Renamer Tool using the following classes:
 |---|---|---|
 | `BulkRenamer.java` | Handles the file-renaming process, including applying new filenames to selected files. | Alyssa Fifer |
 | `FileManager.java` | Handles selecting folders, retrieving files, and managing the file list. | Andrew Guy |
+| `FileRow.java` | Adds additional GUI text functionality, through the use of SimpleStringProperty | Andrew Guy |
 | `RenameRule.java` | Handles naming options, including prefixes, suffixes, and numbering. | Ross Wheatley |
 | `RenamerGUI.java` | Controls the graphical interface and connects user actions to the application's functionality. | Shared |
 | `RenamerGUI.fxml` | Defines the layout and components of the graphical user interface. | Shared |
