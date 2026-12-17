@@ -111,6 +111,22 @@
     -fx-fill: #FFFFFF;
 }
 
+/* Keep previously selected rows readable after losing selection */
+.table-view .table-row-cell .table-cell {
+    -fx-text-fill: #E2EEEE;
+}
+
+.table-view .table-row-cell .text {
+    -fx-fill: #E2EEEE;
+}
+
+/* Current selected row */
+.table-view .table-row-cell:selected .table-cell,
+.table-view .table-row-cell:selected .text {
+    -fx-text-fill: #FFFFFF;
+    -fx-fill: #FFFFFF;
+}
+
 /* Checkboxes */
 .check-box {
     -fx-text-fill: #E2EEEE;
